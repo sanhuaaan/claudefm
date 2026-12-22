@@ -1,6 +1,6 @@
 # claudefm
 
-Reproductor CLI mínimo para [claudeFM](https://www.youtube.com/watch?v=YmQ7jRgf4f0), la radio de YouTube curada por Claude para programar y pensar. Sin abrir el navegador.
+Reproductor CLI mínimo para [claudeFM](https://www.youtube.com/watch?v=tRsQsTMvPNg), la radio de YouTube curada por Claude para programar y pensar. Sin abrir el navegador.
 
 ```
 ♪ Claude FM 🎵 music for thinking and building 2026-05-25 13:39  ·  00:00:29  ·  vol 100%
@@ -133,6 +133,12 @@ $EDITOR ~/.config/claudefm/url
 ```
 
 El fichero contiene una sola línea con la URL del live de YouTube. Cualquier live vale. Si claudeFM tira el live actual y suben uno nuevo, solo cambias esta línea.
+
+Ya pasó una vez: el 22-dic-2026 el live cambió de dirección (el anterior quedó como vídeo privado y `yt-dlp` falla con «Private video»). La instalación no pisa una configuración que ya exista, así que quien lo tuviera instalado tiene que cambiarla a mano:
+
+```bash
+echo 'https://www.youtube.com/watch?v=tRsQsTMvPNg' > ~/.config/claudefm/url
+```
 
 > En modo dev (desde el clone, sin `make install`), el script lee `./.claudefm.url` del propio repo como fallback.
 
