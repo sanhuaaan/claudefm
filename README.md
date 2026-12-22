@@ -69,6 +69,16 @@ Variables del Makefile (`make help` las lista): `PREFIX`, `BINDIR`, `CONFIG_DIR`
 - **pipx** (si tienes Python ≥ 3.10): `pipx install yt-dlp`. Actualiza con `pipx upgrade yt-dlp`.
 - **apt**: **NO recomendado**. La versión del paquete suele ir meses por detrás y falla con "Precondition check failed".
 
+**Si suena un rato y se calla** con una ristra de `HTTP error 403 Forbidden` y `Segment … failed too many times, skipping`, también es un `yt-dlp` viejo, aunque sea el binario standalone: le da a `mpv` una dirección del stream que YouTube deja de servir al minuto o dos. Pasó el 22-dic-2026 con la versión 2026.03.17 (73 errores en tres minutos; con la 2026.12.12, ninguno). Se arregla actualizándolo:
+
+```bash
+yt-dlp -U
+```
+
+`claudefm` avisa al arrancar si tu `yt-dlp` tiene más de dos meses (su versión es su fecha).
+
+Si eso falla con «rate limit exceeded» (GitHub limita las consultas sin cuenta), vuelve a bajar el binario con el `curl` de arriba.
+
 ## Uso
 
 ```bash

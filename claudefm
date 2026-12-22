@@ -72,6 +72,22 @@ fi
 
 YT_URL="$(tr -d '[:space:]' < "$URL_FILE")"
 
+# An old yt-dlp resolves a stream URL that YouTube stops serving after a
+# minute or two (HTTP 403 on every segment, then silence). Its version is its
+# release date: warn when it is more than two months old.
+YTDLP_MAX_AGE_DAYS=60
+ytdlp_version="$(yt-dlp --version 2>/dev/null || true)"
+if [[ "$ytdlp_version" =~ ^([0-9]{4})\.([0-9]{2})\.([0-9]{2}) ]]; then
+  ytdlp_epoch="$(date -d "${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]}" +%s 2>/dev/null || true)"
+  if [[ -n "$ytdlp_epoch" ]]; then
+    ytdlp_age=$(( ( $(date +%s) - ytdlp_epoch ) / 86400 ))
+    if (( ytdlp_age > YTDLP_MAX_AGE_DAYS )); then
+      printf 'claudefm: yt-dlp %s is %d days old; if the audio stops with "403 Forbidden", update it: yt-dlp -U\n' \
+        "$ytdlp_version" "$ytdlp_age" >&2
+    fi
+  fi
+fi
+
 if (( VIDEO_MODE )); then
   FORMAT='best[height<=480]/worst'
 else
